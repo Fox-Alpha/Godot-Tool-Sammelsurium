@@ -16,6 +16,8 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+DEBUG=false
+
 ################################################################################
 # HELPER LOGGING FUNCTIONS
 ################################################################################
@@ -36,6 +38,12 @@ log_section() {
     echo ""
     echo -e "${BLUE}=== $1 ===${NC}"
     echo ""
+}
+
+log_debug() {
+    if [ $DEBUG ]; then
+        echo -e "${BLUE}[DEBUG]${NC} $1"
+    fi
 }
 
 ################################################################################
@@ -89,11 +97,22 @@ EOF
 ################################################################################
 
 find_project_directory() {
-    local current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    #local current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    local current_dir="$(pwd)"
     local check_dir="$current_dir"
+
+    # log_debug "103: $current_dir"
+    # log_debug "104: $(dirname "${BASH_SOURCE[0]}")"
+    # log_debug "105: "${BASH_SOURCE[0]}""
+    # log_debug "106: "$(pwd)""
+    # SCRIPT_DIR=$(
+    #     CDPATH= cd -P -- "$(dirname -- "$BASH_SOURCE")" && pwd
+    # )
+    # log_debug "111: $SCRIPT_DIR"
     
     # Search upwards for project.godot
     while [ "$check_dir" != "/" ]; do
+        #log_debug "114:Checking for project.godot in: $check_dir"
         if [ -f "$check_dir/project.godot" ]; then
             echo "$check_dir"
             return 0
@@ -102,13 +121,14 @@ find_project_directory() {
     done
     
     # If not found upwards, check current dir
+    #log_debug "113:Checking for project.godot in: $check_dir"
     if [ -f "$current_dir/project.godot" ]; then
         echo "$current_dir"
         return 0
     fi
     
-    log_error "Could not find project.godot"
-    log_error "Please run this script from the project directory or a subdirectory"
+    log_error "129: Could not find project.godot"
+    log_error "130: Please run this script from the project directory or a subdirectory"
     return 1
 }
 
@@ -554,6 +574,12 @@ prompt_run_binary() {
 ################################################################################
 
 main() {
+    # [ $# -gt 1 ] &&
+    if [ "${1:-}" = "--debug" ]; then
+        DEBUG=true
+        echo "Godot Project Build Script v1.0 DEBUG MODE ENABLED"
+        shift
+    fi
     # Handle CLI parameters
     case "${1:-}" in
         --help)
@@ -590,7 +616,6 @@ main() {
     PROJECT_DIR=$(find_project_directory) || exit 1
     cd "$PROJECT_DIR" || exit 1
     
-    log_section "Godot Project Build & Export Script"
     log_info "Project directory: $PROJECT_DIR"
     echo ""
     
