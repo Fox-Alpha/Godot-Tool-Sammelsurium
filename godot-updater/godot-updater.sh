@@ -29,6 +29,31 @@ check_deps() {
     [[ $missing -eq 1 ]] && exit 1
 }
 
+has_graphical_session() {
+    [[ -n "$DISPLAY" || -n "$WAYLAND_DISPLAY" ]]
+}
+
+send_desktop_notification() {
+    local title="$1"
+    local message="$2"
+
+    if ! has_graphical_session; then
+        return 0
+    fi
+
+    if command -v notify-send &>/dev/null; then
+        notify-send "$title" "$message"
+        return 0
+    fi
+
+    if command -v kdialog &>/dev/null; then
+        kdialog --title "$title" --passivepopup "$message" 5 >/dev/null 2>&1 &
+        return 0
+    fi
+
+    return 0
+}
+
 create_link() {
     local src="$1"
     local dst="$2"
@@ -65,6 +90,7 @@ get_asset_url() {
 download_and_extract() {
     local url="$1"
     local dest_dir="$2"
+    local version_label="$3"
     local tmpdir
     tmpdir="$(mktemp -d)"
     echo "Lade herunter: $url"
@@ -77,6 +103,8 @@ download_and_extract() {
     mkdir -p "$dest_dir"
     unzip -n "${tmpdir}/godot.zip" -d "$dest_dir"
     rm -rf "$tmpdir"
+
+    send_desktop_notification "Godot Download fertig" "${version_label} wurde nach ${dest_dir} entpackt."
 }
 
 selfupdate_version() {
@@ -132,7 +160,7 @@ if [[ "$CHANNEL" == "stable" ]]; then
             echo "Fehler: Download-URL nicht gefunden für $LATEST_VERSION." >&2
             exit 1
         fi
-        download_and_extract "$ASSET_URL" "$STABLE_DIR"
+        download_and_extract "$ASSET_URL" "$STABLE_DIR" "$LATEST_VERSION"
         chmod +x "$STABLE_BIN"
         selfupdate_version "$LATEST_VERSION"
     fi
@@ -163,7 +191,7 @@ else
             echo "Fehler: Download-URL nicht gefunden für $LATEST_VERSION." >&2
             exit 1
         fi
-        download_and_extract "$ASSET_URL" "$PRERELEASE_DIR"
+        download_and_extract "$ASSET_URL" "$PRERELEASE_DIR" "$LATEST_VERSION"
         chmod +x "$PRERELEASE_BIN"
     fi
 
