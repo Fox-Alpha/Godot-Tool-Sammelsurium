@@ -1,0 +1,8 @@
+[Unit]
+Description=Godot Updater
+
+[Service]
+Type=oneshot
+ExecStart=/home/buckdi/Projekte/godot/godot-tool-sammelsurium/godot-updater/godot-updater.sh
+StandardOutput=journal
+StandardError=journal
