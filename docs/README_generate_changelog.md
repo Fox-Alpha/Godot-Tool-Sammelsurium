@@ -17,13 +17,15 @@ Die Commits werden nach Datum gruppiert und innerhalb jedes Datums nach Typ sort
 
 ### Optionen
 
-| Option | Beschreibung | Standard |
-|---|---|---|
-| `--path <Pfad>` | Datei oder Verzeichnis filtern. `-` steht als Platzhalter für das gesamte Repo. | *(kein Filter — gesamtes Repo)* |
-| `--output <Datei>` | Ausgabepfad für die generierte Markdown-Datei. | Abhängig von `--path` — siehe Tabelle unten |
-| `--branch <Ref>` | Nur Commits auf diesem Branch oder Tag berücksichtigen. | *(aktueller Branch)* |
-| `--since <Ref>` | Nur Commits nach diesem Datum (`2026-01-01`) oder ab diesem Tag (`v1.0.0`). | *(kein Filter)* |
-| `--until <Ref>` | Nur Commits bis zu diesem Datum oder Tag. | *(kein Filter)* |
+| Option | Kurzform | Beschreibung | Standard |
+|---|---|---|---|
+| `--path <Pfad>` | `-p` | Datei oder Verzeichnis filtern. `-` steht als Platzhalter für das gesamte Repo. | *(kein Filter — gesamtes Repo)* |
+| `--output <Datei>` | `-o` | Ausgabepfad für die generierte Markdown-Datei. | Abhängig von `--path` — siehe Tabelle unten |
+| `--branch <Ref>` | `-b` | Nur Commits auf diesem Branch oder Tag berücksichtigen. | *(aktueller Branch)* |
+| `--since <Ref>` | `-s` | Nur Commits nach diesem Datum (`2026-01-01`) oder ab diesem Tag (`v1.0.0`). | *(kein Filter)* |
+| `--until <Ref>` | `-u` | Nur Commits bis zu diesem Datum oder Tag. | *(kein Filter)* |
+| `--title <Titel>` | `-t` | Überschrift in der Ausgabedatei. | Repo-Name + Branch (kein `--path`), sonst Pfad |
+| `--help` | `-h` | Hilfe anzeigen und beenden. | — |
 
 ### Standard-Ausgabepfade
 
@@ -61,7 +63,7 @@ Erzeugt: `../docs/CHANGELOG.md` mit allen Commits des Repos.
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --path src/player/
+bash tools/generate_changelog.sh -p src/player/
 ```
 
 Erzeugt: `../docs/CHANGELOG_player.md` mit allen Commits, die Dateien in `src/player/` betreffen.
@@ -72,7 +74,7 @@ Erzeugt: `../docs/CHANGELOG_player.md` mit allen Commits, die Dateien in `src/pl
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --path src/player/player.gd
+bash tools/generate_changelog.sh -p src/player/player.gd
 ```
 
 Erzeugt: `../docs/CHANGELOG_player.md` mit allen Commits, die `player.gd` betreffen.
@@ -83,10 +85,10 @@ Erzeugt: `../docs/CHANGELOG_player.md` mit allen Commits, die `player.gd` betref
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --output releases/CHANGELOG_v1.0.md
+bash tools/generate_changelog.sh -o releases/CHANGELOG_v1.0.md
 ```
 
-Erzeugt: `releases/CHANGELOG_v1.0.md` mit allen Commits des Repos.
+Erzeugt: `releases/CHANGELOG_v1.0.md` — Titel wird automatisch auf `<Repo-Name> (<Branch>)` gesetzt.
 
 ---
 
@@ -94,7 +96,7 @@ Erzeugt: `releases/CHANGELOG_v1.0.md` mit allen Commits des Repos.
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --branch development --output docs/CHANGELOG_dev.md
+bash tools/generate_changelog.sh -b development -o docs/CHANGELOG_dev.md
 ```
 
 ---
@@ -103,7 +105,7 @@ bash tools/generate_changelog.sh --branch development --output docs/CHANGELOG_de
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --since 2026-01-01 --until 2026-03-31 --output docs/CHANGELOG_Q1.md
+bash tools/generate_changelog.sh -s 2026-01-01 -u 2026-03-31 -o docs/CHANGELOG_Q1.md
 ```
 
 ---
@@ -112,16 +114,27 @@ bash tools/generate_changelog.sh --since 2026-01-01 --until 2026-03-31 --output 
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --since v1.0.0 --until v1.1.0 --output docs/CHANGELOG_v1.1.md
+bash tools/generate_changelog.sh --since v1.0.0 --until v1.1.0 -o docs/CHANGELOG_v1.1.md
 ```
 
 ---
 
-### 8. Verzeichnis gefiltert auf Branch mit benutzerdefiniertem Ausgabepfad
+### 8. Benutzerdefinierter Titel
 
 ```bash
 cd /mein/projekt
-bash tools/generate_changelog.sh --path src/player/ --branch development --output docs/changelogs/player_history.md
+bash tools/generate_changelog.sh -t "Release v2.0" -o docs/CHANGELOG_v2.0.md
+```
+
+Erzeugt eine Datei mit `# Release v2.0` als Überschrift.
+
+---
+
+### 9. Verzeichnis gefiltert auf Branch mit benutzerdefiniertem Ausgabepfad
+
+```bash
+cd /mein/projekt
+bash tools/generate_changelog.sh -p src/player/ -b development -o docs/changelogs/player_history.md
 ```
 
 Das Verzeichnis wird automatisch angelegt, falls es noch nicht existiert.
