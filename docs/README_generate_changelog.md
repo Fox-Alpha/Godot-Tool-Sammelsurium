@@ -31,12 +31,12 @@ Die Commits werden nach Datum gruppiert und innerhalb jedes Datums nach Typ sort
 
 | Aufruf | Ausgabepfad |
 |---|---|
-| Kein Argument | `../docs/CHANGELOG.md` |
-| `--path -` | `../docs/CHANGELOG.md` |
-| `--path foo/` | `../docs/CHANGELOG_foo.md` |
-| `--path bar.sh` | `../docs/CHANGELOG_bar.md` |
+| Kein Argument | `<repo-root>/docs/CHANGELOG.md` |
+| `--path -` | `<repo-root>/docs/CHANGELOG.md` |
+| `--path foo/` | `<repo-root>/docs/CHANGELOG_foo.md` |
+| `--path bar.sh` | `<repo-root>/docs/CHANGELOG_bar.md` |
 
-> Die Pfade sind relativ zum Verzeichnis, aus dem das Script aufgerufen wird.
+> Der Ausgabepfad ist immer relativ zum **Repository-Root** (`git rev-parse --show-toplevel`), unabhängig vom Aufrufverzeichnis. Bei `--output` wird der angegebene Pfad unverändert verwendet.
 
 ## Commit-Typen und Sortierung
 
