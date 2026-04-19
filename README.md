@@ -5,9 +5,9 @@
 - build_export_win_batch
   - [Deutsche Beschreibung und Anleitung](build_export_win_batch/README.de.md)
   - [English description and manuell](build_export_win_batch/README.en.md)
-  - [Changelog](docs/CHANGELOG_changelog_generator.md)
 - changelog_generator
-  - Anleitung und Beschreibung folgt
+  - [Beschreibung und Anleitung](docs/README_generate_changelog.md)
+  - [Changelog](docs/CHANGELOG_changelog_generator.md)
 - export_builder
   - [Deutsche Beschreibung und Anleitung](export_builder/README.de.md)
   - [English description and manuell](export_builder/README.en.md)
