@@ -19,7 +19,7 @@ Die Commits werden nach Datum gruppiert und innerhalb jedes Datums nach Typ sort
 
 | Parameter | Beschreibung | Standard |
 |---|---|---|
-| `$1` (optional) | Pfad zu einer Datei oder einem Verzeichnis. Wird nichts angegeben, werden alle Commits im Repository berücksichtigt. | *(kein Filter — gesamtes Repo)* |
+| `$1` (optional) | Pfad zu einer Datei oder einem Verzeichnis, oder `-` als Platzhalter für das gesamte Repo (nützlich wenn nur `$2` gesetzt werden soll). Wird nichts angegeben, werden alle Commits im Repository berücksichtigt. | *(kein Filter — gesamtes Repo)* |
 | `$2` (optional) | Ausgabepfad für die generierte Markdown-Datei. | Abhängig von `$1` — siehe Tabelle unten |
 
 ### Standard-Ausgabepfade
@@ -27,6 +27,7 @@ Die Commits werden nach Datum gruppiert und innerhalb jedes Datums nach Typ sort
 | Aufruf | Ausgabepfad |
 |---|---|
 | Kein Argument | `../docs/CHANGELOG.md` |
+| `-` (Platzhalter) | `../docs/CHANGELOG.md` |
 | Verzeichnis `foo/` | `../docs/CHANGELOG_foo.md` |
 | Datei `bar.sh` | `../docs/CHANGELOG_bar.md` |
 
@@ -75,7 +76,18 @@ Erzeugt: `../docs/CHANGELOG_player.md` mit allen Commits, die `player.gd` betref
 
 ---
 
-### 4. Benutzerdefinierter Ausgabepfad
+### 4. Gesamtes Repository mit benutzerdefiniertem Ausgabepfad
+
+```bash
+cd /mein/projekt
+bash tools/generate_changelog.sh - releases/CHANGELOG_v1.0.md
+```
+
+Das `-` steht als Platzhalter für "alle Dateien im Repo" und ermöglicht so die Angabe eines eigenen Ausgabepfads ohne einen Filter zu setzen.
+
+---
+
+### 5. Benutzerdefinierter Ausgabepfad
 
 ```bash
 cd /mein/projekt
