@@ -23,6 +23,23 @@ tool: git
 
 ### Workflows
 
+#### Session start: branch check
+
+Before starting any work, check the active branch:
+
+```bash
+git branch --show-current
+```
+
+- If the branch is `master`, `development`, or starts with `feature/` — proceed as normal
+- If the branch name does **not** match any of the above conventions, ask the user:
+  - Continue on the current branch as-is?
+  - Or create a new `feature/<name>` branch from `development`?
+
+**Never assume an unconventional branch name is intentional — always confirm.**
+
+---
+
 #### Standard development
 
 ```bash
@@ -67,7 +84,8 @@ git checkout development
 |---|---|
 | `Add:` | New files or features |
 | `Fix:` | Bug fixes |
-| `Upd:` | Updates / changes to existing code |
+| `Upd:` | Larger updates to existing code (e.g. function signatures, engine-version changes) |
+| `Chg:` | Small changes (e.g. values, flags, minor adjustments) |
 | `Del:` | Deletion of code or logic |
 | `Docs:` | Documentation changes |
 | `Ref:` | Refactoring (no functional change) |
@@ -80,7 +98,8 @@ git checkout development
 ```
 Add: player inventory system
 Fix: collision not detected on steep slopes
-Upd: increase jump force from 400 to 500
+Upd: rework player movement parameters for Godot 4.3
+Chg: increase jump force from 400 to 500
 Docs: add setup instructions to README
 Ref: extract damage calculation into separate function
 ```
