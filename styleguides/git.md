@@ -74,7 +74,7 @@ git checkout development
 <Type>: <short description>
 ```
 
-- Written in **English**
+- Prefer written in **English**, use most recent used language
 - Short description is imperative, lowercase after the colon (e.g. `Add: user auth module`)
 - Commit in **small, atomic steps** — one logical change per commit
 
@@ -83,15 +83,15 @@ git checkout development
 | Type | Meaning |
 |---|---|
 | `Add:` | New files or features |
-| `Fix:` | Bug fixes |
 | `Upd:` | Larger updates to existing code (e.g. function signatures, engine-version changes) |
 | `Chg:` | Small changes (e.g. values, flags, minor adjustments) |
+| `Fix:` | Bug fixes |
 | `Del:` | Deletion of code or logic |
-| `Docs:` | Documentation changes |
 | `Ref:` | Refactoring (no functional change) |
+| `Ren:` | Renames |
 | `Mve:` | File moves |
 | `Rem:` | File deletions |
-| `Ren:` | Renames |
+| `Docs:` | Documentation changes |
 
 ### Examples
 
