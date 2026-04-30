@@ -1,8 +1,7 @@
  {
    "lspServers": {
      "godot": {
-       "command": 
-"/home/buckdi/Projekte/godot/godot-tool-sammelsurium/godot_lsp_bridge/bin/Debug/net10.0/linux-x64/godot-lsp-bridge",
+       "command": "godot-lsp-bridge",
        "args": [],
       "env": {
         "GODOT_LSP_BRIDGE_DEBUG": "true"
