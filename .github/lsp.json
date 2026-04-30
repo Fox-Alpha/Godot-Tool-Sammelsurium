@@ -1,0 +1,15 @@
+ {
+   "lspServers": {
+     "godot": {
+       "command": 
+"/home/buckdi/Projekte/godot/godot-tool-sammelsurium/godot_lsp_bridge/bin/Debug/net10.0/linux-x64/godot-lsp-bridge",
+       "args": [],
+       "fileExtensions": {
+         ".gd": "GDScript",
+         ".tscn": "GD Scene",
+         ".tres": "GD Text Resource"
+       },
+       "rootUri": "godot_towns/"
+     }
+   }
+ }
