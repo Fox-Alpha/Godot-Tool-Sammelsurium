@@ -9,7 +9,7 @@
          ".tscn": "GD Scene",
          ".tres": "GD Text Resource"
        },
-       "rootUri": "godot_towns/"
+       "rootUri": "godot_lsp_bridge/minimum-lsp-project/"
      }
    }
  }
