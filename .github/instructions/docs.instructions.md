@@ -10,6 +10,7 @@ tool: copilot
 
 - `docs/CHANGELOG.md` is auto-generated from the Git history — do not edit manually
 - Regenerate using the changelog tool:
+> Symbolic link exists as gitchggen
   ```bash
   bash tools/generate_changelog.sh
   ```
