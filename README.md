@@ -1,5 +1,11 @@
 # Sammelsurium von Tools um verschiedene Aufgaben für Godot Projekte auszuführen
 
+---
+**Restrukturierung des Repositorys**  
+Ich habe die einzelnen Scripte / Tools in jeweils eigen Repositorys umgestellt
+Alle aktuellen Versionen sind zusammengefasst unter [Godot-Dev-Toolkit](https://github.com/Fox-Alpha/godot-dev-toolkit)
+---
+
 ## Export und Build Tools
 
 - build_export_win_batch
